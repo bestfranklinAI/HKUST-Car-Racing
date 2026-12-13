@@ -4615,7 +4615,7 @@ function showDriveState() {
   st("fuelLabel",Pe.burst ? "Boost" : Pe.drift ? "Drift +" : Pe.lock ? "Refill" : "Boost");
 }
 
-function Du(i,e=1.35){st("flash",i),_r=e}function yu(){Oi=(Oi+1)%3,Ne==="race"&&Du(["Chase","Bumper","High chase"][Oi],.77)}function lc(i,e,t,n){ct("overlay",!0),ct("tools",!1),Ie("dialog").innerHTML='<div class="kicker">'+e+"</div><h2>"+i+"</h2>"+t+n.map(([s,r],a)=>'<button id="'+s+'" class="'+(a===0?"cta action":"small")+'">'+r+"</button>").join("");for(let[s,r,a]of n)Bt(s,a)}function Uu(){if(mobile)return openControls();Ne="settings",lc("Controls","Driver setup",[["Accelerate","W / \u2191"],["Brake","S / \u2193"],["Steer","A D / \u2190 \u2192"],["Boost","Shift / X"],["Drift through turns","Space / Z"],["Camera / Look back","C / B"],["Pause / Restart","Esc / R"],["Daylight / Dusk","T"],["Sound / Fullscreen","M / F"]].map(([e,t])=>'<div class="row">'+e+"<kbd>"+t+"</kbd></div>").join("")+"<p>Steering assist follows the course. Steer into bends to hold your line. Drift above 36 km/h to refill boost. Brake for red turn warnings and boost on the straights.</p>",[["ok","Done",zi],["detail","Graphics \xB7 "+(bs?"High":"Performance"),Nu]])}function Nu(){bs=!bs,ru(bs),st("detail","Graphics \xB7 "+(bs?"High":"Performance"))}
+function Du(i,e=1.35){st("flash",i),_r=e}function yu(){Oi=(Oi+1)%3,Ne==="race"&&Du(["Chase","Bumper","High chase"][Oi],.77)}function lc(i,e,t,n){ct("overlay",!0),ct("tools",!1),Ie("dialog").innerHTML='<div class="kicker">'+e+"</div><h2>"+i+"</h2>"+t+n.map(([s,r],a)=>'<button id="'+s+'" class="'+(a===0?"cta action":"small")+'">'+r+"</button>").join("");for(let[s,r,a]of n)Bt(s,a)}function Uu(){if(mobile)return openControls();Ne="settings",lc("Controls","Driver setup",[["Accelerate","W / \u2191"],["Brake","S / \u2193"],["Steer","A D / \u2190 \u2192"],["Boost","Shift / X"],["Drift through turns","Space / Z"],["Camera / Look back","C / B"],["Pause / Restart","Esc / R"],["Ghost (best lap)","G"],["Daylight / Dusk","T"],["Sound / Fullscreen","M / F"]].map(([e,t])=>'<div class="row">'+e+"<kbd>"+t+"</kbd></div>").join("")+"<p>Steering assist follows the course. Steer into bends to hold your line. Drift above 36 km/h to refill boost. Brake for red turn warnings and boost on the straights.</p>",[["ok","Done",zi],["detail","Graphics \xB7 "+(bs?"High":"Performance"),Nu]])}function Nu(){bs=!bs,ru(bs),st("detail","Graphics \xB7 "+(bs?"High":"Performance"))}
 // Driver setup is available before the race and while the simulation is paused.
 function showOptions() {
   if (!Ie("driveHint")) return;
@@ -4747,7 +4747,268 @@ function initDriving() {
 
 function sc(){oc(),ct("overlay",!1),ct("tools",!0),Ne=wu,mr=performance.now(),yo()}function g0(){dr(),Ui(698,.32),setTimeout(()=>Ui(1047,.51),150),Ao("finish"),Au=performance.now()+500;let i=Fi===2?En<Eu?"New best":"Trial complete":["Victory","2nd place","3rd place","4th place","5th place"][Pe.place-1],e=[["Total time",li(Pe.time)],...Pe.times.map((t,n)=>["Lap "+(n+1),li(t)]),["Best lap",li(En)],["Top speed",Math.round(Pe.peak*3.6)+" km/h"]];lc(i,"HKUST &nbsp; / &nbsp; "+Pe.name,e.map(([t,n])=>'<div class="row">'+t+"<strong>"+n+"</strong></div>").join(""),[["retry","Race again",pr],["exit","Main menu",zi]])}function _0(i,e){if(Ne==="countdown"){let s=Math.ceil(Ms);Ms-=i,Ms<=0?(Ne="race",st("count","GO"),Ie("count").style.color="#ffca20",Ui(1047,.59)):Math.ceil(Ms)!==s&&(st("count",Math.ceil(Ms)),Ui(523,.23)),tc(Pe,e.up?.52:.125,e.up);return}if(Ne!=="race")return;let t=Pe.times.length,n=Math.ceil(i*120);for(let s=0;s<n;s++)fu(Pe,e,i/n);if(Pe.times.length>t){let s=Pe.times.at(-1),r=s<En;if(r){En=s;try{localStorage.setItem(Tu,""+s)}catch{}}Du((r?"New best  ":"Lap  ")+li(s),2.3)}Pe.time>.72&&st("count",""),_r-=i,tc(Pe,ec(Pe.p.v)[1],e.up||Pe.burst)}var $e=Ie("map").getContext("2d");function rc(i){return[100+i.x*.48,144-i.y*.48]}var cc=new Path2D;for(let i=0;i<mt;i+=3)cc.lineTo(...rc(Gn[i]));cc.closePath();var At=Ie("profile").getContext("2d"),ac=new Path2D,Fu=i=>68-.38*i;for(let i=0;i<=400;i++)ac.lineTo(10+i,Fu(Gn[Math.floor(i*mt/400)%mt].z));function x0(i){let e=ai(i).z,t=Math.round((ai(i+5).z-ai(i-5).z)*10);st("elev",Math.round(e)+" M"),st("grade",(t>0?"+":"")+t+"% GRADE"),At.clearRect(0,0,420,79);let n=10+400*hr(i)/mt;At.lineWidth=4,At.lineJoin="round",At.strokeStyle="#ffffffa8",At.stroke(ac),At.save(),At.beginPath(),At.rect(0,0,n,79),At.clip(),At.strokeStyle="#ffca20",At.stroke(ac),At.restore(),At.beginPath(),At.arc(n,Fu(e),7.6,0,Math.PI*2),At.fillStyle="#ffca20",At.fill(),At.strokeStyle="#0a1425",At.lineWidth=2.5,At.stroke()}function v0(){$e.clearRect(0,0,500,467),$e.lineCap="round",$e.lineJoin="round";for(let[i,e]of[[20,"#0a1323bc"],[10,"#f5f5f3de"]])$e.strokeStyle=e,$e.lineWidth=i,$e.stroke(cc);$e.strokeStyle="#ffcb25",$e.beginPath();for(let i=0;i<Math.max(0,Pe.p.s%mt);i+=4)$e.lineTo(...rc(Gn[i]));$e.stroke(),$e.fillStyle="white",$e.fillRect(75,150,24,24);for(let i=Pe.cars.length-1;i>=0;i--){let e=Pe.cars[i],t=ai(e.s),n=Wn(e.s);$e.save(),$e.translate(...rc(t)),$e.rotate(Math.atan2(-n.y,n.x)),$e.strokeStyle="#091629",$e.lineWidth=5,$e.beginPath(),i===0?($e.moveTo(23,0),$e.lineTo(-16,16),$e.lineTo(-9,0),$e.lineTo(-16,-16),$e.closePath(),$e.fillStyle="#ffca20"):($e.arc(0,0,10,0,Math.PI*2),$e.fillStyle="#ff5149"),$e.fill(),$e.stroke(),$e.restore()}}function Ou(i,e={}){showDriveState();let t=Pe.p,n=Math.floor(hr(t.s)),s=ys[n],r=t.v;Pe.cars.forEach((T,S)=>{let C=S>0&&t.s-T.s>1.1&&t.s-T.s<13&&Math.abs(T.d-t.d)<2.6;Vt[S].group.visible=!(Oi===1&&S===0&&!e.back)&&!(Oi!==1&&C&&!e.back),$l(Vt[S],T.s,T.d,T.yaw,T.steer,T.roll,T.brake)});let[a,o]=ec(r);Mo+=(o-Mo)*(1-Math.exp(-i*15)),st("speed",Math.round(r*3.6)),st("gear",a),st("timer",li(Pe.time)),st("bestLap",Number.isFinite(En)?"BEST  "+li(En):""),st("pos",Pe.place),Ie("lap").dataset.value!==Pe.lap+"-"+Pe.laps&&(Ie("lap").dataset.value=Pe.lap+"-"+Pe.laps,Ie("lap").innerHTML=Pe.lap+'<span class="dim"> / '+Pe.laps+"</span>"),Ie("rev").style.transform="scaleX("+Mo+")",Ie("rev").style.background=Mo>.92?"#ff5245":"#fff",Ie("boost").style.transform="scaleX("+Pe.boost+")",Ie("progress").style.transform="scaleX("+Ze(t.s/(Pe.laps*mt))+")",st("zone",uu.findLast(([T])=>n>=T)?.[1]||"Piazza");let l=vo[n],c=r>l.speed+1;ct("flash",_r>0&&Ne==="race");let u=l.speed<43&&r>10&&_r<=0&&Pe.time>1;ct("pace",u),u&&(st("pace",(l.bend>0?"\u21B1 Right":"\u21B0 Left")+(c?"   \xB7   Brake":"")),Ie("pace").className=c?"warn":""),v0(),x0(Math.max(0,t.s));let h=Math.sin(wo*75)*Pe.impact*.041,f=Wn(t.s,3),p=go(t.s),_=Yl(t.s,t.d),v=_.clone(),m=_.clone(),d=55,E=0;if(e.back)v.addScaledVector(f,6.54).addScaledVector(cn,2.45),m.addScaledVector(f,-7).addScaledVector(cn,.78);else if(Oi===1)v.addScaledVector(f,.49).addScaledVector(cn,1.208),m.addScaledVector(f,11).addScaledVector(p,t.yaw*5+s*32).addScaledVector(cn,.89),d=71;else{let T=Oi===2,S=T?9.5:6.97;v.addScaledVector(f,-S).addScaledVector(cn,T?4.55:2.6).addScaledVector(p,Ze(-t.lat*.081+s*14,-1.1,1.1)),m.addScaledVector(f,10).addScaledVector(cn,T?.42:.87).addScaledVector(p,Ze(s*49+t.lat*.105,-2.4,2.4)),E=Ze(-t.roll*.63,-.03,.03),d=T?52:56}v.z+=h,v.addScaledVector(p,h*.67),Pe.fovKick=(Pe.fovKick||0)+((Pe.burst?4.3:0)-(Pe.fovKick||0))*(1-Math.exp(-i*10)),or(v,m,d+r*.108+Pe.fovKick+Math.max(0,1.12-innerWidth/innerHeight)*24,E),hu(Pe,wo,Et)}function Mu(){let i=ou();Ie("evening").setAttribute("aria-pressed",i),Ie("evening").title=i?"Switch to daylight (T)":"Switch to dusk (T)",Ie("dayIcon").style.display=i?"":"none",Ie("nightIcon").style.display=i?"none":""}function Su(){vu(),Ie("on").style.display=_n?"":"none",Ie("off").style.display=_n?"none":""}async function bu(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen?.()}catch{}}function y0(){Ne==="home"?Uu():Ne==="settings"?closeControls():["tour","finish"].includes(Ne)?zi():To()}
 function M0(){initDriving(),u0(),Bt("evening",Mu),Bt("go",startRace),Bt("prev",()=>bo(-1)),Bt("next",()=>bo(1)),Bt("back",zi),Bt("sound",Su),Bt("full",bu),Bt("pause",To),Bt("help",Uu),Bt("camera",yu),Bt("tourBtn",()=>{Ts=0,So(0)}),Bt("ve",()=>So(-1)),Bt("vn",()=>So(1)),addEventListener("keydown",e=>{let t=e.code;if(!(e.metaKey||e.ctrlKey||e.altKey||Ne==="boot")){if(Ne==="tour"){if(!Ie("places").hidden){t==="Escape"&&(e.preventDefault(),ws(!1)),t==="Enter"&&e.target===Ie("query")&&(e.preventDefault(),Ie("results").querySelector("button")?.click());return}if(t==="Slash"||t==="KeyB"){e.preventDefault(),ws(!0);return}}if(!(t=="Enter"&&e.target.tagName==="BUTTON")&&((t.startsWith("Arrow")||["Space","Enter","KeyW","KeyS","KeyA","KeyD","ShiftLeft"].includes(t))&&e.preventDefault(),Ss.add(t),!e.repeat)){if(t==="Escape")return y0();if(t==="KeyT"&&["race","countdown","home","tour"].includes(Ne))return Mu();if(t==="KeyF")return bu();if(t==="KeyM")return Su();if(t==="KeyP")return To();if(t==="Enter"){Ne==="pause"?sc():Ne==="settings"?closeControls():Ne==="tour"?zi():Ne==="home"?startRace():Ne==="finish"&&performance.now()>Au&&pr();return}if(Ne==="tour"||Ne==="home"){let n=["KeyD","ArrowRight"].includes(t)?1:["KeyA","ArrowLeft"].includes(t)?-1:0;n&&(Ne==="tour"?So:bo)(n)}["countdown","race"].includes(Ne)&&(t==="KeyC"&&yu(),t==="KeyR"&&pr())}}}),addEventListener("keyup",e=>Ss.delete(e.code));
-let i=()=>{["race","countdown"].includes(Ne)&&To(),oc()};window.addEventListener("blur",i),document.addEventListener("visibilitychange",()=>{document.hidden&&i()})}function Bu(i){let e=Ze((i-mr)*.001,0,.15);if(mr=i,["race","countdown","home","tour"].includes(Ne)){if(wo+=e,ic+=e,Ne==="home")Cu(ic);else if(Ne==="tour")gr+=e,p0();else{let t=m0();_0(e,t),Ou(e,t)}Kl(wo,!1,Ne==="race"?Ze((Pe.p.v-29)/45+(Pe.burst?.38:0)):0),Ne==="race"&&Pe.done&&g0()}requestAnimationFrame(Bu)}async function S0(){await au(),cu(),M0(),zi(),Kl(0,!0),mr=performance.now(),ct("loader",!1),window.ready=!0,requestAnimationFrame(Bu)}S0().catch(i=>{console.error(i),st("loadtext","Could not start 3D graphics. Open this file in a recent browser with WebGL 2 enabled."),document.querySelector(".load").style.display="none"});})();
+let i=()=>{["race","countdown"].includes(Ne)&&To(),oc()};window.addEventListener("blur",i),document.addEventListener("visibilitychange",()=>{document.hidden&&i()})}function Bu(i){let e=Ze((i-mr)*.001,0,.15);if(mr=i,["race","countdown","home","tour"].includes(Ne)){if(wo+=e,ic+=e,Ne==="home")Cu(ic);else if(Ne==="tour")gr+=e,p0();else{let t=m0();_0(e,t),Ou(e,t)}Kl(wo,!1,Ne==="race"?Ze((Pe.p.v-29)/45+(Pe.burst?.38:0)):0),Ne==="race"&&Pe.done&&g0()}requestAnimationFrame(Bu)}async function S0(){await au(),cu(),M0(),zi(),Kl(0,!0),mr=performance.now(),ct("loader",!1),window.ready=!0,requestAnimationFrame(Bu)}
+  // Ghost car: replays the best lap stored in this browser ---------------------
+  // Every completed lap is sampled; when it beats the record the trace is cached
+  // in localStorage and the ghost drives that lap beside the player.
+  var ghostKey = "hkust-circuit-ghost-ridge-3667",
+    ghostToggleKey = "hkust-ghost",
+    ghostOn = true;
+  try {
+    ghostOn = localStorage.getItem(ghostToggleKey) !== "off";
+  } catch {}
+  var ghostData = null;
+  try {
+    var ghostRaw = JSON.parse(localStorage.getItem(ghostKey) || "null");
+    if (
+      ghostRaw &&
+      ghostRaw.v === 1 &&
+      Number.isFinite(ghostRaw.time) &&
+      Array.isArray(ghostRaw.s) &&
+      ghostRaw.s.length > 8 &&
+      (!Number.isFinite(ghostRaw.track) ||
+        Math.abs(ghostRaw.track - mt) < 1) &&
+      Array.isArray(ghostRaw.s[0]) &&
+      ghostRaw.s[0].length === 7 &&
+      Number.isFinite(ghostRaw.s[0][0]) &&
+      Number.isFinite(ghostRaw.s[0][1])
+    )
+      ghostData = ghostRaw;
+  } catch {}
+  var ghostRig = null,
+    ghostReady = false,
+    ghostRec = [],
+    ghostPending = null,
+    ghostFresh = false,
+    ghostPaceEl = Ie("watch") ? document.createElement("div") : null;
+  if (ghostPaceEl) {
+    (ghostPaceEl.id = "ghostPace"),
+      (ghostPaceEl.hidden = true),
+      (ghostPaceEl.innerHTML =
+        "<b>Ghost</b><span id='ghostLap'></span><span id='ghostGap'></span>"),
+      Ie("watch").append(ghostPaceEl);
+    var ghostStyle = document.createElement("style");
+    (ghostStyle.textContent =
+      "#ghostPace{margin-top:4px;font:800 clamp(10px,.95vw,15px)/1.25 barlow,sans-serif;letter-spacing:.11em;text-transform:uppercase;color:#8ff0ff;text-shadow:0 1px 5px #00101999}" +
+      "#ghostPace b{color:#fff;opacity:.62;margin-right:8px;font-weight:800}#ghostPace #ghostLap{margin-right:9px;color:#bff6ff}" +
+      "#ghostPace .ahead{color:#63f7b4}#ghostPace .behind{color:#ff9d8f}" +
+      "@media(max-height:355px){#ghostPace{display:none}}"),
+      document.head.appendChild(ghostStyle);
+  }
+
+  function ghostBuild() {
+    if (ghostReady) return;
+    ghostReady = true;
+    if (!Vt[0]) return;
+    var ghostGroup = Vt[0].group.clone(true),
+      ghostMaterial = new Bs({
+        color: 0x8ff0ff,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+      });
+    ghostGroup.traverse((ghostPart) => {
+      if (ghostPart.isMesh)
+        (ghostPart.material = ghostMaterial), (ghostPart.renderOrder = 3);
+    }),
+      (ghostGroup.visible = false),
+      en.add(ghostGroup),
+      (ghostRig = {
+        group: ghostGroup,
+        body: ghostGroup.children[0],
+        wheels: ghostGroup.children.slice(1, 5),
+        mat: { uniforms: { brake: { value: 0 } } },
+      });
+  }
+
+  function ghostAt(ghostTime) {
+    var ghostRows = ghostData.s,
+      ghostLast = ghostRows.length - 1;
+    if (ghostTime <= ghostRows[0][0]) return ghostRows[0];
+    if (ghostTime >= ghostRows[ghostLast][0]) return ghostRows[ghostLast];
+    var ghostLo = 0,
+      ghostHi = ghostLast;
+    while (ghostHi - ghostLo > 1) {
+      var ghostMid = (ghostLo + ghostHi) >> 1;
+      ghostRows[ghostMid][0] <= ghostTime
+        ? (ghostLo = ghostMid)
+        : (ghostHi = ghostMid);
+    }
+    var ghostA = ghostRows[ghostLo],
+      ghostB = ghostRows[ghostHi],
+      ghostK = (ghostTime - ghostA[0]) / (ghostB[0] - ghostA[0] || 1),
+      ghostMix = [];
+    for (var ghostI = 1; ghostI < 6; ghostI++)
+      ghostMix.push(ghostA[ghostI] + (ghostB[ghostI] - ghostA[ghostI]) * ghostK);
+    ghostMix.push(ghostK < 0.5 ? ghostA[6] : ghostB[6]);
+    return [ghostTime, ...ghostMix];
+  }
+
+  function ghostTimeAtDistance(ghostS) {
+    var ghostRows = ghostData.s,
+      ghostLast = ghostRows.length - 1;
+    if (ghostS <= ghostRows[0][1]) return ghostRows[0][0];
+    if (ghostS >= ghostRows[ghostLast][1]) return null;
+    var ghostLo = 0,
+      ghostHi = ghostLast;
+    while (ghostHi - ghostLo > 1) {
+      var ghostMid = (ghostLo + ghostHi) >> 1;
+      ghostRows[ghostMid][1] <= ghostS
+        ? (ghostLo = ghostMid)
+        : (ghostHi = ghostMid);
+    }
+    var ghostA = ghostRows[ghostLo],
+      ghostB = ghostRows[ghostHi],
+      ghostK = (ghostS - ghostA[1]) / (ghostB[1] - ghostA[1] || 1);
+    return ghostA[0] + (ghostB[0] - ghostA[0]) * ghostK;
+  }
+
+  function ghostSave(ghostLap) {
+    var ghostStart = ghostLap.end - ghostLap.time,
+      ghostTrace = [];
+    for (var ghostRow of ghostRec)
+      ghostRow[0] >= ghostStart - 0.002 &&
+        ghostRow[0] <= ghostLap.end + 0.002 &&
+        ghostTrace.push([
+          +(ghostRow[0] - ghostStart).toFixed(3),
+          +ghostRow[1].toFixed(2),
+          +ghostRow[2].toFixed(2),
+          +ghostRow[3].toFixed(3),
+          +ghostRow[4].toFixed(3),
+          +ghostRow[5].toFixed(3),
+          ghostRow[6],
+        ]);
+    // Stay well inside the localStorage budget: roughly 2 minutes at 22 Hz.
+    if (ghostTrace.length > 2600) {
+      var ghostStep = ghostTrace.length / 2600,
+        ghostThin = [];
+      for (var ghostN = 0; ghostN < ghostTrace.length; ghostN += ghostStep)
+        ghostThin.push(ghostTrace[Math.floor(ghostN)]);
+      ghostThin.push(ghostTrace[ghostTrace.length - 1]), (ghostTrace = ghostThin);
+    }
+    if (ghostTrace.length > 8)
+      ghostPending = {
+        v: 1,
+        time: +ghostLap.time.toFixed(3),
+        track: mt,
+        s: ghostTrace,
+      },
+        (ghostFresh = true);
+    ghostRec = ghostRec.filter((ghostRow) => ghostRow[0] > ghostStart + 1);
+  }
+
+  // Sample the player's line every frame and close each trace on the line.
+  var ghostStepBase = fu;
+  fu = function (ghostState, ghostInput, ghostDelta) {
+    var ghostLaps = ghostState.times.length;
+    ghostStepBase(ghostState, ghostInput, ghostDelta);
+    if (ghostState !== Pe || Ne !== "race") return;
+    var ghostCar = ghostState.p,
+      ghostStamp = ghostState.time;
+    (!ghostRec.length ||
+      ghostStamp - ghostRec[ghostRec.length - 1][0] > 0.045) &&
+      ghostRec.push([
+        ghostStamp,
+        ghostCar.s,
+        ghostCar.d,
+        ghostCar.yaw,
+        ghostCar.steer,
+        ghostCar.roll,
+        ghostCar.brake ? 1 : 0,
+      ]),
+      ghostRec.length > 9000 && ghostRec.splice(0, 3000),
+      ghostState.times.length > ghostLaps &&
+        ghostSave({
+          time: ghostState.times[ghostState.times.length - 1],
+          end: ghostState.lapStart,
+        });
+  };
+
+  // The first completed lap seeds the ghost; after that only a record may.
+  var ghostFrameBase = _0;
+  _0 = function (ghostDelta, ghostInput) {
+    var ghostBest = En;
+    ghostFrameBase(ghostDelta, ghostInput);
+    if (!ghostFresh) return;
+    ghostFresh = false;
+    if (
+      ghostData &&
+      !(En < ghostBest && Math.abs(ghostPending.time - En) < 0.004)
+    )
+      return;
+    ghostData = ghostPending;
+    ghostPending = null;
+    try {
+      localStorage.setItem(ghostKey, JSON.stringify(ghostData));
+    } catch {}
+  };
+
+  function ghostUpdate() {
+    ghostBuild();
+    if (!ghostRig) return;
+    var ghostShow =
+      ghostOn && !!ghostData && Ne === "race" && !Pe.done && Pe.time > 0.4;
+    if (!ghostShow) {
+      ghostRig.group.visible = false;
+      ghostPaceEl && (ghostPaceEl.hidden = true);
+      return;
+    }
+    var ghostRel = Pe.time - Pe.lapStart;
+    if (ghostRel <= ghostData.time + 0.5) {
+      var ghostPose = ghostAt(Math.max(0, ghostRel));
+      (ghostRig.group.visible = true),
+        $l(ghostRig, ghostPose[1], ghostPose[2], ghostPose[3], ghostPose[4], ghostPose[5], !!ghostPose[6]);
+    } else ghostRig.group.visible = false;
+    if (!ghostPaceEl) return;
+    var ghostLapS = Pe.p.s - (Pe.lap - 1) * mt,
+      ghostMark = ghostTimeAtDistance(ghostLapS);
+    if (ghostMark === null || ghostLapS < 0 || ghostRel < 0.55) {
+      ghostPaceEl.hidden = true;
+      return;
+    }
+    var ghostGap = ghostRel - ghostMark,
+      ghostGapEl = Ie("ghostGap");
+    (ghostPaceEl.hidden = false),
+      st("ghostLap", li(ghostData.time)),
+      (ghostGapEl.textContent =
+        (ghostGap >= 0 ? "+" : "\u2212") + Math.abs(ghostGap).toFixed(2)),
+      (ghostGapEl.className = ghostGap >= 0 ? "behind" : "ahead");
+  }
+
+  var ghostFrameRender = Ou;
+  Ou = function (ghostDelta, ghostOpts) {
+    ghostFrameRender(ghostDelta, ghostOpts), ghostUpdate();
+  };
+
+  function ghostSetup() {
+    (ghostRec = []),
+      (ghostPending = null),
+      (ghostFresh = false),
+      ghostRig && (ghostRig.group.visible = false);
+  }
+  var ghostSetupBase = pr;
+  pr = function () {
+    ghostSetup(), ghostSetupBase();
+  };
+
+  function ghostToggle() {
+    (ghostOn = !ghostOn),
+      ghostRig && (ghostRig.group.visible = false),
+      !ghostOn && ghostPaceEl && (ghostPaceEl.hidden = true);
+    try {
+      localStorage.setItem(ghostToggleKey, ghostOn ? "on" : "off");
+    } catch {}
+    Du("Ghost " + (ghostOn ? "on" : "off"), 1.2), Ui(ghostOn ? 740 : 520, 0.09);
+  }
+  addEventListener("keydown", (ghostEvent) => {
+    ghostEvent.code === "KeyG" &&
+      !ghostEvent.metaKey &&
+      !ghostEvent.ctrlKey &&
+      !ghostEvent.altKey &&
+      ["race", "countdown", "pause", "home"].includes(Ne) &&
+      ghostToggle();
+  });
+S0().catch(i=>{console.error(i),st("loadtext","Could not start 3D graphics. Open this file in a recent browser with WebGL 2 enabled."),document.querySelector(".load").style.display="none"});})();
 /*! Bundled license information:
 
 three/build/three.core.js:
