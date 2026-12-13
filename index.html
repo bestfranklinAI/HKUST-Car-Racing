@@ -4747,7 +4747,114 @@ function initDriving() {
 
 function sc(){oc(),ct("overlay",!1),ct("tools",!0),Ne=wu,mr=performance.now(),yo()}function g0(){dr(),Ui(698,.32),setTimeout(()=>Ui(1047,.51),150),Ao("finish"),Au=performance.now()+500;let i=Fi===2?En<Eu?"New best":"Trial complete":["Victory","2nd place","3rd place","4th place","5th place"][Pe.place-1],e=[["Total time",li(Pe.time)],...Pe.times.map((t,n)=>["Lap "+(n+1),li(t)]),["Best lap",li(En)],["Top speed",Math.round(Pe.peak*3.6)+" km/h"]];lc(i,"HKUST &nbsp; / &nbsp; "+Pe.name,e.map(([t,n])=>'<div class="row">'+t+"<strong>"+n+"</strong></div>").join(""),[["retry","Race again",pr],["exit","Main menu",zi]])}function _0(i,e){if(Ne==="countdown"){let s=Math.ceil(Ms);Ms-=i,Ms<=0?(Ne="race",st("count","GO"),Ie("count").style.color="#ffca20",Ui(1047,.59)):Math.ceil(Ms)!==s&&(st("count",Math.ceil(Ms)),Ui(523,.23)),tc(Pe,e.up?.52:.125,e.up);return}if(Ne!=="race")return;let t=Pe.times.length,n=Math.ceil(i*120);for(let s=0;s<n;s++)fu(Pe,e,i/n);if(Pe.times.length>t){let s=Pe.times.at(-1),r=s<En;if(r){En=s;try{localStorage.setItem(Tu,""+s)}catch{}}Du((r?"New best  ":"Lap  ")+li(s),2.3)}Pe.time>.72&&st("count",""),_r-=i,tc(Pe,ec(Pe.p.v)[1],e.up||Pe.burst)}var $e=Ie("map").getContext("2d");function rc(i){return[100+i.x*.48,144-i.y*.48]}var cc=new Path2D;for(let i=0;i<mt;i+=3)cc.lineTo(...rc(Gn[i]));cc.closePath();var At=Ie("profile").getContext("2d"),ac=new Path2D,Fu=i=>68-.38*i;for(let i=0;i<=400;i++)ac.lineTo(10+i,Fu(Gn[Math.floor(i*mt/400)%mt].z));function x0(i){let e=ai(i).z,t=Math.round((ai(i+5).z-ai(i-5).z)*10);st("elev",Math.round(e)+" M"),st("grade",(t>0?"+":"")+t+"% GRADE"),At.clearRect(0,0,420,79);let n=10+400*hr(i)/mt;At.lineWidth=4,At.lineJoin="round",At.strokeStyle="#ffffffa8",At.stroke(ac),At.save(),At.beginPath(),At.rect(0,0,n,79),At.clip(),At.strokeStyle="#ffca20",At.stroke(ac),At.restore(),At.beginPath(),At.arc(n,Fu(e),7.6,0,Math.PI*2),At.fillStyle="#ffca20",At.fill(),At.strokeStyle="#0a1425",At.lineWidth=2.5,At.stroke()}function v0(){$e.clearRect(0,0,500,467),$e.lineCap="round",$e.lineJoin="round";for(let[i,e]of[[20,"#0a1323bc"],[10,"#f5f5f3de"]])$e.strokeStyle=e,$e.lineWidth=i,$e.stroke(cc);$e.strokeStyle="#ffcb25",$e.beginPath();for(let i=0;i<Math.max(0,Pe.p.s%mt);i+=4)$e.lineTo(...rc(Gn[i]));$e.stroke(),$e.fillStyle="white",$e.fillRect(75,150,24,24);for(let i=Pe.cars.length-1;i>=0;i--){let e=Pe.cars[i],t=ai(e.s),n=Wn(e.s);$e.save(),$e.translate(...rc(t)),$e.rotate(Math.atan2(-n.y,n.x)),$e.strokeStyle="#091629",$e.lineWidth=5,$e.beginPath(),i===0?($e.moveTo(23,0),$e.lineTo(-16,16),$e.lineTo(-9,0),$e.lineTo(-16,-16),$e.closePath(),$e.fillStyle="#ffca20"):($e.arc(0,0,10,0,Math.PI*2),$e.fillStyle="#ff5149"),$e.fill(),$e.stroke(),$e.restore()}}function Ou(i,e={}){showDriveState();let t=Pe.p,n=Math.floor(hr(t.s)),s=ys[n],r=t.v;Pe.cars.forEach((T,S)=>{let C=S>0&&t.s-T.s>1.1&&t.s-T.s<13&&Math.abs(T.d-t.d)<2.6;Vt[S].group.visible=!(Oi===1&&S===0&&!e.back)&&!(Oi!==1&&C&&!e.back),$l(Vt[S],T.s,T.d,T.yaw,T.steer,T.roll,T.brake)});let[a,o]=ec(r);Mo+=(o-Mo)*(1-Math.exp(-i*15)),st("speed",Math.round(r*3.6)),st("gear",a),st("timer",li(Pe.time)),st("bestLap",Number.isFinite(En)?"BEST  "+li(En):""),st("pos",Pe.place),Ie("lap").dataset.value!==Pe.lap+"-"+Pe.laps&&(Ie("lap").dataset.value=Pe.lap+"-"+Pe.laps,Ie("lap").innerHTML=Pe.lap+'<span class="dim"> / '+Pe.laps+"</span>"),Ie("rev").style.transform="scaleX("+Mo+")",Ie("rev").style.background=Mo>.92?"#ff5245":"#fff",Ie("boost").style.transform="scaleX("+Pe.boost+")",Ie("progress").style.transform="scaleX("+Ze(t.s/(Pe.laps*mt))+")",st("zone",uu.findLast(([T])=>n>=T)?.[1]||"Piazza");let l=vo[n],c=r>l.speed+1;ct("flash",_r>0&&Ne==="race");let u=l.speed<43&&r>10&&_r<=0&&Pe.time>1;ct("pace",u),u&&(st("pace",(l.bend>0?"\u21B1 Right":"\u21B0 Left")+(c?"   \xB7   Brake":"")),Ie("pace").className=c?"warn":""),v0(),x0(Math.max(0,t.s));let h=Math.sin(wo*75)*Pe.impact*.041,f=Wn(t.s,3),p=go(t.s),_=Yl(t.s,t.d),v=_.clone(),m=_.clone(),d=55,E=0;if(e.back)v.addScaledVector(f,6.54).addScaledVector(cn,2.45),m.addScaledVector(f,-7).addScaledVector(cn,.78);else if(Oi===1)v.addScaledVector(f,.49).addScaledVector(cn,1.208),m.addScaledVector(f,11).addScaledVector(p,t.yaw*5+s*32).addScaledVector(cn,.89),d=71;else{let T=Oi===2,S=T?9.5:6.97;v.addScaledVector(f,-S).addScaledVector(cn,T?4.55:2.6).addScaledVector(p,Ze(-t.lat*.081+s*14,-1.1,1.1)),m.addScaledVector(f,10).addScaledVector(cn,T?.42:.87).addScaledVector(p,Ze(s*49+t.lat*.105,-2.4,2.4)),E=Ze(-t.roll*.63,-.03,.03),d=T?52:56}v.z+=h,v.addScaledVector(p,h*.67),Pe.fovKick=(Pe.fovKick||0)+((Pe.burst?4.3:0)-(Pe.fovKick||0))*(1-Math.exp(-i*10)),or(v,m,d+r*.108+Pe.fovKick+Math.max(0,1.12-innerWidth/innerHeight)*24,E),hu(Pe,wo,Et)}function Mu(){let i=ou();Ie("evening").setAttribute("aria-pressed",i),Ie("evening").title=i?"Switch to daylight (T)":"Switch to dusk (T)",Ie("dayIcon").style.display=i?"":"none",Ie("nightIcon").style.display=i?"none":""}function Su(){vu(),Ie("on").style.display=_n?"":"none",Ie("off").style.display=_n?"none":""}async function bu(){try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen?.()}catch{}}function y0(){Ne==="home"?Uu():Ne==="settings"?closeControls():["tour","finish"].includes(Ne)?zi():To()}
 function M0(){initDriving(),u0(),Bt("evening",Mu),Bt("go",startRace),Bt("prev",()=>bo(-1)),Bt("next",()=>bo(1)),Bt("back",zi),Bt("sound",Su),Bt("full",bu),Bt("pause",To),Bt("help",Uu),Bt("camera",yu),Bt("tourBtn",()=>{Ts=0,So(0)}),Bt("ve",()=>So(-1)),Bt("vn",()=>So(1)),addEventListener("keydown",e=>{let t=e.code;if(!(e.metaKey||e.ctrlKey||e.altKey||Ne==="boot")){if(Ne==="tour"){if(!Ie("places").hidden){t==="Escape"&&(e.preventDefault(),ws(!1)),t==="Enter"&&e.target===Ie("query")&&(e.preventDefault(),Ie("results").querySelector("button")?.click());return}if(t==="Slash"||t==="KeyB"){e.preventDefault(),ws(!0);return}}if(!(t=="Enter"&&e.target.tagName==="BUTTON")&&((t.startsWith("Arrow")||["Space","Enter","KeyW","KeyS","KeyA","KeyD","ShiftLeft"].includes(t))&&e.preventDefault(),Ss.add(t),!e.repeat)){if(t==="Escape")return y0();if(t==="KeyT"&&["race","countdown","home","tour"].includes(Ne))return Mu();if(t==="KeyF")return bu();if(t==="KeyM")return Su();if(t==="KeyP")return To();if(t==="Enter"){Ne==="pause"?sc():Ne==="settings"?closeControls():Ne==="tour"?zi():Ne==="home"?startRace():Ne==="finish"&&performance.now()>Au&&pr();return}if(Ne==="tour"||Ne==="home"){let n=["KeyD","ArrowRight"].includes(t)?1:["KeyA","ArrowLeft"].includes(t)?-1:0;n&&(Ne==="tour"?So:bo)(n)}["countdown","race"].includes(Ne)&&(t==="KeyC"&&yu(),t==="KeyR"&&pr())}}}),addEventListener("keyup",e=>Ss.delete(e.code));
-let i=()=>{["race","countdown"].includes(Ne)&&To(),oc()};window.addEventListener("blur",i),document.addEventListener("visibilitychange",()=>{document.hidden&&i()})}function Bu(i){let e=Ze((i-mr)*.001,0,.15);if(mr=i,["race","countdown","home","tour"].includes(Ne)){if(wo+=e,ic+=e,Ne==="home")Cu(ic);else if(Ne==="tour")gr+=e,p0();else{let t=m0();_0(e,t),Ou(e,t)}Kl(wo,!1,Ne==="race"?Ze((Pe.p.v-29)/45+(Pe.burst?.38:0)):0),Ne==="race"&&Pe.done&&g0()}requestAnimationFrame(Bu)}async function S0(){await au(),cu(),M0(),zi(),Kl(0,!0),mr=performance.now(),ct("loader",!1),window.ready=!0,requestAnimationFrame(Bu)}S0().catch(i=>{console.error(i),st("loadtext","Could not start 3D graphics. Open this file in a recent browser with WebGL 2 enabled."),document.querySelector(".load").style.display="none"});})();
+let i=()=>{["race","countdown"].includes(Ne)&&To(),oc()};window.addEventListener("blur",i),document.addEventListener("visibilitychange",()=>{document.hidden&&i()})}function Bu(i){let e=Ze((i-mr)*.001,0,.15);if(mr=i,["race","countdown","home","tour"].includes(Ne)){if(wo+=e,ic+=e,Ne==="home")Cu(ic);else if(Ne==="tour")gr+=e,p0();else{let t=m0();_0(e,t),Ou(e,t)}Kl(wo,!1,Ne==="race"?Ze((Pe.p.v-29)/45+(Pe.burst?.38:0)):0),Ne==="race"&&Pe.done&&g0()}requestAnimationFrame(Bu)}
+  // Hardware acceleration reminder --------------------------------------------
+  // Chromium browsers ship a "Use graphics acceleration when available" switch
+  // and Safari has no equivalent toggle, but when acceleration is unavailable
+  // the whole circuit is rasterised on the CPU. Spot that, explain the fix and
+  // stay out of the way once the driver has read it.
+  var accelKey = "hkust-accel-tip",
+    accelGpu = "",
+    accelSoftware = false;
+  try {
+    var accelCanvas = document.createElement("canvas"),
+      accelGl =
+        accelCanvas.getContext("webgl2") || accelCanvas.getContext("webgl");
+    if (!accelGl) (accelSoftware = true), (accelGpu = "no WebGL context");
+    else {
+      var accelInfo = accelGl.getExtension("WEBGL_debug_renderer_info");
+      accelGpu = String(
+        accelInfo
+          ? accelGl.getParameter(accelInfo.UNMASKED_RENDERER_WEBGL)
+          : accelGl.getParameter(accelGl.RENDERER),
+      );
+      accelSoftware =
+        /swiftshader|llvmpipe|softpipe|software|basic render|microsoft basic|angle \(software/i.test(
+          accelGpu,
+        );
+    }
+  } catch (accelError) {
+    accelSoftware = true;
+  }
+  var accelEl = document.createElement("aside");
+  (accelEl.id = "accelTip"),
+    accelEl.setAttribute("role", "status"),
+    (accelEl.hidden = true),
+    (accelEl.innerHTML =
+      '<div class="kicker">Smooth 60 fps</div>' +
+      "<b>Turn on hardware acceleration</b>" +
+      '<p id="accelLead"></p>' +
+      '<div class="accelRow"><span>Chrome / Edge</span>Settings &rarr; System &rarr; <em>Use graphics acceleration when available</em> &rarr; Relaunch</div>' +
+      '<div class="accelRow"><span>Safari</span>Acceleration is always on there: update Safari and switch off Low Power Mode. Chrome or Edge still draws this circuit faster.</div>' +
+      '<div class="accelActions"><button id="accelOk">Got it</button><button id="accelNever">Don\'t show again</button></div>' +
+      '<button id="accelX" aria-label="Dismiss reminder">&times;</button>'),
+    document.body.appendChild(accelEl);
+  var accelStyle = document.createElement("style");
+  (accelStyle.textContent =
+    "#accelTip{position:fixed;right:3.45vw;bottom:calc(5.2vh + 62px);width:min(342px,88vw);z-index:5;padding:15px 18px 13px;" +
+    "background:#071625f4;border:1px solid #ffffff2e;border-top:3px solid var(--yellow);box-shadow:0 18px 50px #020e1b70;" +
+    "backdrop-filter:blur(16px);font-size:13px;line-height:1.46;letter-spacing:0;text-transform:none;font-weight:600;color:#c6d7e8}" +
+    "#accelTip b{display:block;margin:1px 0 7px;font:italic 800 21px/1 barlow-condensed,Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#fff}" +
+    "#accelTip p{margin:0 0 9px;color:#dbe7f4}#accelTip .kicker{color:var(--yellow);font-size:11px;margin-bottom:6px}" +
+    "#accelTip .accelRow{margin:0 0 8px;color:#b7c8da}#accelTip .accelRow span{display:inline-block;min-width:94px;color:#fff;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase}" +
+    "#accelTip em{color:var(--yellow);font-style:normal;font-weight:800}" +
+    "#accelTip.warn{border-top-color:var(--red)}#accelTip.warn .kicker{color:#ff8a7d}" +
+    "#accelTip.warn em{color:#ff8a7d}" +
+    "#accelTip button{font:800 11px/1 barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#eaf3ff;background:#ffffff0f;border:1px solid #ffffff3d;padding:9px 12px;margin:4px 6px 0 0}" +
+    "#accelTip button:hover,#accelTip button:focus-visible{background:var(--yellow);border-color:var(--yellow);color:var(--dark)}" +
+    "#accelX{position:absolute;top:2px;right:2px;margin:0;padding:2px 9px;font-size:20px;line-height:1;background:transparent;border:0;color:#ffffff8f}" +
+    "#accelTip #accelX{border:0;background:transparent;color:#ffffff8f;margin:0;padding:2px 9px;font-size:20px}" +
+    "#accelTip #accelX:hover{color:#fff;background:transparent}" +
+    "@media(max-width:800px),(max-height:520px){#accelTip{left:auto;right:3.45vw;bottom:auto;top:calc(4.5vh + 58px);width:min(300px,56vw);font-size:12px;padding:12px 14px 11px}}" +
+    "@media(max-height:460px) and (orientation:landscape){#accelTip{display:none}}"),
+    document.head.appendChild(accelStyle);
+  function accelMarkSeen() {
+    try {
+      localStorage.setItem("hkust-accel-seen", String(Date.now()));
+    } catch {}
+  }
+  function accelShow() {
+    accelEl.classList.toggle("warn", accelSoftware);
+    Ie("accelLead").innerHTML = accelSoftware
+      ? "This browser is drawing on the CPU (" +
+        (accelGpu || "software renderer") +
+        "), so frames will stutter. Turn acceleration on and relaunch."
+      : "Chrome and Edge only use the graphics card when this switch is on.";
+    accelEl.hidden = false;
+  }
+  function accelHide() {
+    accelEl.hidden = true;
+  }
+  function accelNever() {
+    try {
+      localStorage.setItem(accelKey, "off");
+    } catch {}
+    accelHide();
+  }
+  addEventListener("click", (accelEvent) => {
+    const accelId = accelEvent.target && accelEvent.target.id;
+    if (accelId === "accelOk") accelMarkSeen(), accelHide();
+    else if (accelId === "accelNever") accelNever();
+    else if (accelId === "accelX") accelMarkSeen(), accelHide();
+  });
+  Ie("go").addEventListener("click", accelHide);
+  var accelOff = false,
+    accelSeen = 0;
+  try {
+    accelOff = localStorage.getItem(accelKey) === "off";
+    accelSeen = +localStorage.getItem("hkust-accel-seen") || 0;
+  } catch {}
+  // Software rendering is worth repeating; a healthy GPU only needs the nudge once.
+  // Phones always render on the GPU here, so the card is desktop-only.
+  var accelDue =
+    !mobile && !accelOff && (accelSoftware || Date.now() - accelSeen > 2592e6);
+  if (accelDue)
+    var accelWatch = setInterval(() => {
+      if (!window.ready) return;
+      clearInterval(accelWatch);
+      if (Ne === "home") accelShow(), accelMarkSeen();
+    }, 350);
+async function S0(){await au(),cu(),M0(),zi(),Kl(0,!0),mr=performance.now(),ct("loader",!1),window.ready=!0,requestAnimationFrame(Bu)}S0().catch(i=>{console.error(i),st("loadtext","Could not start 3D graphics. Open this file in a recent browser with WebGL 2 enabled."),document.querySelector(".load").style.display="none"});})();
 /*! Bundled license information:
 
 three/build/three.core.js:
